@@ -1,0 +1,9 @@
+version: "3.9"
+services:
+  training-platform:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SECRET_KEY=change-me-in-production
+      - PORT=8000

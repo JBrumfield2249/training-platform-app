@@ -1,0 +1,23 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Starter Elastic Beanstalk environment for Brooklyn training platform
+Resources:
+  App:
+    Type: AWS::ElasticBeanstalk::Application
+    Properties:
+      ApplicationName: brooklyn-training-platform
+  Environment:
+    Type: AWS::ElasticBeanstalk::Environment
+    Properties:
+      ApplicationName: !Ref App
+      EnvironmentName: brooklyn-training-platform-env
+      SolutionStackName: 64bit Amazon Linux 2023 v4.3.0 running Python 3.11
+      OptionSettings:
+        - Namespace: aws:elasticbeanstalk:application:environment
+          OptionName: SECRET_KEY
+          Value: REPLACE_ME
+        - Namespace: aws:elasticbeanstalk:application:environment
+          OptionName: PORT
+          Value: 8000
+Outputs:
+  ApplicationName:
+    Value: !Ref App

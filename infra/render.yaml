@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: brooklyn-training-platform
+    env: python
+    rootDir: .
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && python app.py
+    autoDeploy: false
+    envVars:
+      - key: SECRET_KEY
+        sync: false
+      - key: PORT
+        value: 8000
